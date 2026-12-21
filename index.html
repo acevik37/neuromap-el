@@ -28,8 +28,9 @@
   #load { position:absolute; inset:0; display:grid; place-items:center; color:var(--muted); }
   #status { position:absolute; left:50%; bottom:10px; transform:translateX(-50%); background:rgba(23,20,56,.85); border:1px solid var(--edge);
             border-radius:99px; padding:6px 14px; font-size:13px; color:var(--lav); white-space:nowrap; pointer-events:none; }
-  #pip { position:absolute; right:10px; top:6px; width:34%; max-width:220px; aspect-ratio:3/4; border-radius:14px; overflow:hidden;
-         border:1px solid var(--edge); background:#000; }
+  #pip { position:absolute; left:10px; bottom:48px; width:26%; max-width:140px; aspect-ratio:3/4; border-radius:14px; overflow:hidden;
+         border:1px solid var(--edge); background:#000; opacity:.92; z-index:2; touch-action:none; cursor:grab; box-shadow:0 4px 14px rgba(0,0,0,.5); }
+  #pip.mini { width:52px; border-radius:50%; aspect-ratio:1; }
   #pip video, #pip canvas { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
   #pip.mirror video, #pip.mirror canvas { transform:scaleX(-1); }
   nav { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:8px; padding:8px 12px 12px; }
@@ -44,7 +45,7 @@
     #view { height:100%; }
     nav { width:200px; grid-template-columns:1fr; align-content:center; }
     #bCam { grid-column:auto; }
-    #pip { width:26%; aspect-ratio:4/3; }
+    #pip { width:22%; max-width:150px; aspect-ratio:4/3; }
   }
 </style>
 </head>
@@ -65,5 +66,31 @@
   </nav>
 </div>
 <script type="module" src="app.js"></script>
+<script>
+// kamera penceresi: parmakla sürükle, dokununca küçült/büyüt, yeri hatırlanır
+(() => {
+  const pip = document.getElementById("pip"), box = document.getElementById("view");
+  let sx, sy, ox, oy, moved = false, down = false;
+  const place = (x, y) => {
+    const mx = box.clientWidth - pip.offsetWidth, my = box.clientHeight - pip.offsetHeight;
+    x = Math.max(0, Math.min(mx, x)); y = Math.max(0, Math.min(my, y));
+    pip.style.left = x + "px"; pip.style.top = y + "px"; pip.style.bottom = "auto";
+    return [x, y];
+  };
+  try { const p = JSON.parse(localStorage.getItem("nm_pip") || "null"); if (p) new ResizeObserver(() => { if (!pip.hidden) place(p[0] * box.clientWidth, p[1] * box.clientHeight); }).observe(pip); } catch (_) {}
+  pip.addEventListener("pointerdown", e => { down = true; moved = false; sx = e.clientX; sy = e.clientY; ox = pip.offsetLeft; oy = pip.offsetTop; pip.setPointerCapture(e.pointerId); e.stopPropagation(); });
+  pip.addEventListener("pointermove", e => {
+    if (!down) return;
+    const dx = e.clientX - sx, dy = e.clientY - sy;
+    if (!moved && Math.hypot(dx, dy) < 6) return;
+    moved = true; place(ox + dx, oy + dy);
+  });
+  pip.addEventListener("pointerup", e => {
+    down = false;
+    if (!moved) { pip.classList.toggle("mini"); requestAnimationFrame(() => place(pip.offsetLeft, pip.offsetTop)); return; }
+    try { localStorage.setItem("nm_pip", JSON.stringify([pip.offsetLeft / box.clientWidth, pip.offsetTop / box.clientHeight])); } catch (_) {}
+  });
+})();
+</script>
 </body>
 </html>
