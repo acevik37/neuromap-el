@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>NeuroMap El</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#0D0B22">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="NeuroMap El">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<link rel="modulepreload" href="app.js">
+<style>
+  :root { --bg:#0D0B22; --panel:#171438; --edge:#2B2662; --text:#EDEBFF; --muted:#9A96C4; --violet:#7B61FF; --lav:#C9BCFF; --teal:#2DD4BF; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html, body { margin:0; height:100%; background:var(--bg); color:var(--text); font:15px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; overflow:hidden; overscroll-behavior:none; }
+  #app { position:fixed; inset:0; display:flex; flex-direction:column;
+         padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+  header { display:flex; align-items:center; gap:10px; padding:10px 14px 4px; }
+  h1 { margin:0; font-size:20px; font-weight:700; }
+  h1 span { color:var(--violet); }
+  #fps { margin-left:auto; color:var(--muted); font-size:12px; font-variant-numeric:tabular-nums; }
+  #view { position:relative; flex:1; min-height:0; touch-action:none; }
+  #view canvas { display:block; width:100%; height:100%; }
+  #load { position:absolute; inset:0; display:grid; place-items:center; color:var(--muted); }
+  #status { position:absolute; left:50%; bottom:10px; transform:translateX(-50%); background:rgba(23,20,56,.85); border:1px solid var(--edge);
+            border-radius:99px; padding:6px 14px; font-size:13px; color:var(--lav); white-space:nowrap; pointer-events:none; }
+  #pip { position:absolute; right:10px; top:6px; width:34%; max-width:220px; aspect-ratio:3/4; border-radius:14px; overflow:hidden;
+         border:1px solid var(--edge); background:#000; }
+  #pip video, #pip canvas { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  #pip.mirror video, #pip.mirror canvas { transform:scaleX(-1); }
+  nav { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:8px; padding:8px 12px 12px; }
+  button { min-height:46px; background:#241F55; color:var(--text); border:1px solid var(--edge); border-radius:12px; font:inherit; font-size:13.5px; padding:6px 4px; }
+  button:active { background:var(--violet); }
+  button.on { background:var(--violet); border-color:var(--lav); }
+  button:disabled { opacity:.6; }
+  #bCam { grid-column:1 / -1; min-height:52px; font-size:16px; font-weight:600; }
+  @media (orientation:landscape) and (max-height:520px) {
+    #app { flex-direction:row; flex-wrap:wrap; }
+    header { display:none; }
+    #view { height:100%; }
+    nav { width:200px; grid-template-columns:1fr; align-content:center; }
+    #bCam { grid-column:auto; }
+    #pip { width:26%; aspect-ratio:4/3; }
+  }
+</style>
+</head>
+<body>
+<div id="app">
+  <header><h1>NeuroMap <span>El</span></h1><div id="fps"></div></header>
+  <div id="view">
+    <div id="load">3D model yükleniyor…</div>
+    <div id="pip" hidden><video id="video" playsinline muted autoplay></video><canvas id="overlay"></canvas></div>
+    <div id="status">Kamerayı açıp elini göster</div>
+  </div>
+  <nav>
+    <button id="bCam">Kamerayı aç</button>
+    <button id="bFlip">Ön kamera</button>
+    <button id="bSkel" class="on">İskelet</button>
+    <button id="bFollow" class="on">Dönüş takibi</button>
+    <button id="bView">Görünümü sıfırla</button>
+  </nav>
+</div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

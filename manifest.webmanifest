@@ -1,0 +1,17 @@
+{
+  "name": "NeuroMap El",
+  "short_name": "NeuroMap El",
+  "description": "Telefon kamerasıyla el takibi ve 3D el modeli",
+  "lang": "tr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#0D0B22",
+  "theme_color": "#0D0B22",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
